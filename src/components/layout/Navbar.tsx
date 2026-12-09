@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import { navLinks } from "@/lib/data";
+import { smoothScrollTo } from "@/lib/scroll";
+import AKLogo from "@/components/ui/AKLogo";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll spy using IntersectionObserver
@@ -34,17 +35,12 @@ export default function Navbar() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Show/hide navbar on scroll direction
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 50);
-      setIsVisible(currentScrollY < lastScrollY || currentScrollY < 100);
-      lastScrollY = currentScrollY;
+      setIsScrolled(window.scrollY > 24);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -53,39 +49,35 @@ export default function Navbar() {
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault();
       setMobileMenuOpen(false);
-      const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
+      smoothScrollTo(href);
     },
     []
   );
 
   return (
     <>
-      <motion.header
-        initial={{ y: 0 }}
-        animate={{ y: isVisible ? 0 : -100 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg shadow-sm border-b border-gray-200/50 dark:border-gray-800/50"
-            : "bg-transparent"
-        }`}
-      >
-        <nav className="w-full">
-          <div className="relative h-16">
-            {/* Logo */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+        <nav
+          aria-label="Primary Navigation"
+          className={`pointer-events-auto max-w-5xl mx-auto rounded-2xl transition-all duration-300 ${
+            isScrolled
+              ? "bg-[#0a0a0a]/85 backdrop-blur-xl border border-white/[0.1] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9)]"
+              : "bg-[#070707]/55 backdrop-blur-md border border-white/[0.06]"
+          }`}
+        >
+          <div className="flex items-center justify-between h-14 sm:h-16 px-4 sm:px-6">
+            {/* Modern AK Logo (No name text) */}
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, "#home")}
-              className="brand-script absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 whitespace-nowrap text-3xl font-semibold text-black"
+              aria-label="AK — Back to top"
+              className="flex items-center focus-visible:outline-none"
             >
-              Anish Kundu
+              <AKLogo size="md" />
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 items-center gap-1">
+            <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => {
                 const sectionId = link.href.replace("#", "");
                 const isActive = activeSection === sectionId;
@@ -94,38 +86,52 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                      isActive
-                        ? "text-indigo-600 dark:text-indigo-400"
-                        : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                    className={`relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors duration-200 ${
+                      isActive ? "text-white" : "text-[#8e8e8e] hover:text-white"
                     }`}
                   >
-                    {link.label}
                     {isActive && (
                       <motion.span
-                        layoutId="activeNav"
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-0.5 bg-indigo-600 dark:bg-indigo-400 rounded-full"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        layoutId="activeNavPill"
+                        className="absolute inset-0 rounded-full bg-white/[0.08] border border-[#ff4500]/40"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff4500] shadow-[0_0_8px_#ff4500]" />
+                      )}
+                      {link.label}
+                    </span>
                   </a>
                 );
               })}
             </div>
 
-            {/* Mobile menu */}
-            <div className="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            {/* Right CTA + Mobile Menu Toggle */}
+            <div className="flex items-center gap-2">
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, "#contact")}
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-[#ff4500] text-white hover:bg-[#ff5a1f] transition-all duration-200 shadow-[0_0_20px_-4px_rgba(255,69,0,0.65)]"
+              >
+                Build With Me
+                <FiArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
               <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="md:hidden p-2 rounded-xl text-[#a1a1a1] hover:text-white hover:bg-white/[0.06] transition-colors"
                 aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
               </button>
             </div>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -135,18 +141,19 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 md:hidden"
               onClick={() => setMobileMenuOpen(false)}
             />
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-64 bg-white dark:bg-gray-950 border-l border-gray-200 dark:border-gray-800 z-50 md:hidden"
+              id="mobile-navigation"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed top-20 left-4 right-4 bg-[#0b0b0b]/95 backdrop-blur-xl border border-white/[0.1] rounded-2xl p-4 z-50 md:hidden shadow-2xl"
             >
-              <div className="flex flex-col pt-20 px-6 gap-1">
-                {navLinks.map((link) => {
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link, idx) => {
                   const sectionId = link.href.replace("#", "");
                   const isActive = activeSection === sectionId;
                   return (
@@ -154,13 +161,16 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
-                      className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                          : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900"
+                          ? "bg-[#ff4500]/15 text-white border border-[#ff4500]/35"
+                          : "text-[#a1a1a1] hover:text-white hover:bg-white/[0.04]"
                       }`}
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      <span className="font-mono text-[11px] text-[#ff4500]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
                     </a>
                   );
                 })}

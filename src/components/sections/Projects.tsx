@@ -8,31 +8,32 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.15 },
+    transition: { staggerChildren: 0.12 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-24 sm:py-28 border-t border-white/[0.06]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          <p className="section-eyebrow mb-3">03 // Selected Work</p>
+          <h2 className="section-heading text-3xl sm:text-4xl md:text-5xl">
             Featured Projects
           </h2>
-          <div className="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto rounded-full" />
+          <div className="h-px w-full bg-white/[0.08] mt-6" />
         </motion.div>
 
         {/* Project Cards */}
@@ -43,81 +44,110 @@ export default function Projects() {
           viewport={{ once: true, margin: "-50px" }}
           className="grid md:grid-cols-2 gap-6"
         >
-          {projects.map((project) => (
-            <motion.div
+          {projects.map((project, idx) => (
+            <motion.article
               key={project.title}
               variants={item}
-              className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="group card-surface rounded-3xl p-7 sm:p-8 flex flex-col justify-between hover:-translate-y-1"
             >
-              {/* Title & Subtitle */}
-              <div className="mb-4">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+              <div>
+                {/* Meta Row */}
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#ff4500]">
+                    {String(idx + 1).padStart(2, "0")} {"//"} {project.subtitle}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 rounded-full border border-white/[0.12] flex items-center justify-center text-[#a1a1a1] hover:text-white hover:border-[#ff4500] hover:bg-[#ff4500]/15 transition-all"
+                      aria-label={`Open ${project.title} on GitHub`}
+                    >
+                      <FiGithub size={16} />
+                    </a>
+                    {project.live !== "#" && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-9 h-9 rounded-full border border-white/[0.12] flex items-center justify-center text-[#a1a1a1] hover:text-white hover:border-[#ff4500] hover:bg-[#ff4500]/15 transition-all"
+                        aria-label={`Open ${project.title} live demo`}
+                      >
+                        <FiExternalLink size={16} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Title */}
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3 group-hover:text-[#ff4500] transition-colors duration-300">
                   {project.title}
                 </h3>
-                <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
-                  {project.subtitle}
+
+                {/* Description */}
+                <p className="text-[#a1a1a1] text-sm leading-relaxed mb-5 font-light">
+                  {project.description}
                 </p>
+
+                {/* Highlights */}
+                <ul className="space-y-2 mb-6">
+                  {project.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="text-xs sm:text-sm text-[#888888] flex items-start gap-2.5"
+                    >
+                      <span className="text-[#ff4500] font-mono mt-0.5 flex-shrink-0">
+                        —
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Description */}
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
-                {project.description}
-              </p>
+              {/* Footer: Tech Stack + Links */}
+              <div className="pt-5 border-t border-white/[0.08]">
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 text-[11px] font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.07] rounded-md"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
-              {/* Highlights */}
-              <ul className="space-y-1.5 mb-5">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="text-sm text-gray-500 dark:text-gray-400 flex items-start gap-2"
-                  >
-                    <span className="text-indigo-500 mt-1 flex-shrink-0">•</span>
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech Stack Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  <FiGithub size={16} />
-                  GitHub
-                </a>
-                {project.live === "#" ? (
-                  <span className="inline-flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 cursor-default">
-                    <FiExternalLink size={16} />
-                    Coming Soon
-                  </span>
-                ) : (
+                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider">
                   <a
-                    href={project.live}
+                    href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                    className="inline-flex items-center gap-2 text-white hover:text-[#ff4500] transition-colors"
                   >
-                    <FiExternalLink size={16} />
-                    Live Demo
+                    <FiGithub size={14} />
+                    View Source
                   </a>
-                )}
+                  {project.live === "#" ? (
+                    <span className="inline-flex items-center gap-1.5 text-[#737373]">
+                      <FiExternalLink size={14} />
+                      Demo Soon
+                    </span>
+                  ) : (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[#ff4500] hover:text-white transition-colors"
+                    >
+                      <FiExternalLink size={14} />
+                      Live Demo
+                    </a>
+                  )}
+                </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
       </div>

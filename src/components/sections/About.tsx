@@ -30,57 +30,70 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
 };
 
 export default function About() {
   return (
-    <section id="about" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
+    <section id="about" className="py-24 sm:py-28 border-t border-white/[0.06]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Editorial Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            About Me
+          <p className="section-eyebrow mb-3">01 // About Me</p>
+          <h2 className="section-heading text-3xl sm:text-4xl md:text-5xl">
+            Engineering with clarity &amp; purpose
           </h2>
-          <div className="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto rounded-full" />
+          <div className="h-px w-full bg-white/[0.08] mt-6" />
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          className="space-y-12"
+        >
+          {/* Editorial Intro Statement (Supratim-inspired) */}
+          <motion.p
+            variants={item}
+            className="text-xl sm:text-2xl md:text-3xl font-light text-[#888888] leading-[1.45] tracking-tight max-w-4xl"
           >
-            <motion.p
-              variants={item}
-              className="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed mb-6"
-            >
-              I&apos;m a final-year Electronics &amp; Communication Engineering student at
-              HETC, Kolkata, passionate about building modern web applications. With a
-              strong foundation in both hardware and software, I bring a unique perspective
-              to full-stack development. I&apos;m constantly learning and building projects
-              that solve real-world problems.
-            </motion.p>
+            I&apos;m a final-year{" "}
+            <span className="text-white font-medium">
+              Electronics &amp; Communication Engineering
+            </span>{" "}
+            student at HETC, Kolkata, passionate about building{" "}
+            <span className="text-white font-medium">modern web applications</span>. With a
+            strong foundation in both hardware and software, I bring a structured perspective
+            to{" "}
+            <span className="text-[#ff4500] font-medium">full-stack development</span> and
+            real-world problem solving.
+          </motion.p>
 
+          {/* Clean 3-Column Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Interests */}
-            <motion.div variants={item} className="mb-6">
-              <div className="flex items-center gap-2 mb-3">
-                <FiCheck className="text-indigo-600 dark:text-indigo-400 w-5 h-5" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Interests</h3>
+            <motion.div variants={item} className="card-surface rounded-2xl p-6">
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="w-8 h-8 rounded-lg bg-[#ff4500]/10 border border-[#ff4500]/25 flex items-center justify-center">
+                  <FiCheck className="text-[#ff4500] w-4 h-4" />
+                </span>
+                <h3 className="font-display font-semibold text-white text-base">
+                  Interests
+                </h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {interests.map((interest) => (
                   <span
                     key={interest}
-                    className="px-3 py-1.5 text-sm bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 rounded-lg border border-indigo-100 dark:border-indigo-500/20"
+                    className="px-3 py-1.5 text-xs font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.08] rounded-lg hover:border-[#ff4500]/40 hover:text-white transition-colors"
                   >
                     {interest}
                   </span>
@@ -89,16 +102,20 @@ export default function About() {
             </motion.div>
 
             {/* Languages */}
-            <motion.div variants={item} className="mb-6">
-              <div className="flex items-center gap-2 mb-3">
-                <FiGlobe className="text-indigo-600 dark:text-indigo-400 w-5 h-5" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Languages</h3>
+            <motion.div variants={item} className="card-surface rounded-2xl p-6">
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="w-8 h-8 rounded-lg bg-[#ff4500]/10 border border-[#ff4500]/25 flex items-center justify-center">
+                  <FiGlobe className="text-[#ff4500] w-4 h-4" />
+                </span>
+                <h3 className="font-display font-semibold text-white text-base">
+                  Languages
+                </h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {languages.map((lang) => (
                   <span
                     key={lang}
-                    className="px-3 py-1.5 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg border border-gray-200 dark:border-gray-700"
+                    className="px-3 py-1.5 text-xs font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.08] rounded-lg hover:border-[#ff4500]/40 hover:text-white transition-colors"
                   >
                     {lang}
                   </span>
@@ -107,24 +124,28 @@ export default function About() {
             </motion.div>
 
             {/* Soft Skills */}
-            <motion.div variants={item}>
-              <div className="flex items-center gap-2 mb-3">
-                <FiUsers className="text-indigo-600 dark:text-indigo-400 w-5 h-5" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Soft Skills</h3>
+            <motion.div variants={item} className="card-surface rounded-2xl p-6">
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="w-8 h-8 rounded-lg bg-[#ff4500]/10 border border-[#ff4500]/25 flex items-center justify-center">
+                  <FiUsers className="text-[#ff4500] w-4 h-4" />
+                </span>
+                <h3 className="font-display font-semibold text-white text-base">
+                  Soft Skills
+                </h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {softSkills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg border border-gray-200 dark:border-gray-700"
+                    className="px-3 py-1.5 text-xs font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.08] rounded-lg hover:border-[#ff4500]/40 hover:text-white transition-colors"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
             </motion.div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

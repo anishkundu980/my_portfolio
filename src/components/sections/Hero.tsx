@@ -3,19 +3,20 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from "react-icons/fi";
-import { personalInfo } from "@/lib/data";
+import { personalInfo, skills } from "@/lib/data";
+import { smoothScrollTo } from "@/lib/scroll";
 
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
 };
 
 const typingTexts = ["Full-Stack Developer", "Software Engineer", "ECE Undergrad"];
@@ -27,13 +28,15 @@ function TypingAnimation() {
 
   useEffect(() => {
     const currentText = typingTexts[textIndex];
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
+
     const timeout = setTimeout(
       () => {
         if (!isDeleting) {
           if (charIndex < currentText.length) {
             setCharIndex((c) => c + 1);
           } else {
-            setTimeout(() => setIsDeleting(true), 1500);
+            pauseTimer = setTimeout(() => setIsDeleting(true), 1400);
           }
         } else {
           if (charIndex > 0) {
@@ -44,139 +47,163 @@ function TypingAnimation() {
           }
         }
       },
-      isDeleting ? 50 : 100
+      isDeleting ? 45 : 85
     );
-    return () => clearTimeout(timeout);
+
+    return () => {
+      clearTimeout(timeout);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [charIndex, isDeleting, textIndex]);
 
   return (
-    <span className="text-indigo-600 dark:text-indigo-400">
+    <span className="font-mono text-[#ff4500]">
       {typingTexts[textIndex].slice(0, charIndex)}
-      <span className="animate-pulse">|</span>
+      <span className="inline-block w-[2px] h-[1em] align-middle ml-1 bg-[#ff4500] animate-pulse" />
     </span>
   );
 }
 
 const stats = [
-  { value: "2+", label: "Projects Completed" },
-  { value: "5+", label: "Technologies" },
-  { value: "2024", label: "Started Coding" },
+  { value: "5+", label: "Projects Built" },
+  { value: "20+", label: "Technologies" },
+  { value: "4+", label: "Core Domains" },
 ];
+
+const allSkills = [
+  ...skills.languages,
+  ...skills.frontend,
+  ...skills.backend,
+  ...skills.tools,
+].map((s) => s.name);
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center pt-16 pb-12 relative overflow-hidden"
+      className="relative flex flex-col justify-center pt-24 pb-6 sm:pt-28 sm:pb-8 lg:min-h-[calc(100svh-3rem)] overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-3xl">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="mx-auto lg:mx-0"
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+        <motion.div variants={container} initial="hidden" animate="show">
+          {/* Display Name */}
+          <motion.h1
+            variants={item}
+            className="font-display text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-[5.25rem] font-bold tracking-tight leading-[0.94] mb-4 sm:mb-5"
           >
-            <motion.p
-              variants={item}
-              className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2 tracking-wide uppercase"
-            >
-              Hello, I&apos;m
-            </motion.p>
+            <span className="block text-white">ANISH</span>
+            <span className="block text-white/45">
+              KUNDU<span className="text-[#ff4500]">.</span>
+            </span>
+          </motion.h1>
 
-            <motion.h1
-              variants={item}
-              className="font-exo-2 text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
-              style={{ color: "var(--color-olive-deep)" }}
-            >
-              <span className="block">Anish</span>
-              <span className="block">Kundu</span>
-            </motion.h1>
+          {/* Role Typing Line */}
+          <motion.div
+            variants={item}
+            className="text-base sm:text-xl font-medium mb-4 sm:mb-5 h-7 flex items-center gap-2"
+          >
+            <span className="text-[#737373] font-mono text-sm">{"//"}</span>
+            <TypingAnimation />
+          </motion.div>
 
-            <motion.div variants={item} className="text-xl sm:text-2xl font-medium mb-6 h-8">
-              <TypingAnimation />
-            </motion.div>
+          {/* Split Row: Tagline + Stats */}
+          <motion.div
+            variants={item}
+            className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-end mb-6 sm:mb-7"
+          >
+            <p className="text-[#a1a1a1] text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-light">
+              {personalInfo.heroTagline}{" "}
+              <span className="text-white font-normal">
+                BTech ECE student at HETC
+              </span>{" "}
+              crafting resilient full-stack web experiences.
+            </p>
 
-            <motion.p
-              variants={item}
-              className="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed mb-8 max-w-lg"
-            >
-              {personalInfo.heroTagline}
-            </motion.p>
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 md:justify-items-end border-t border-white/[0.08] pt-4 md:border-t-0 md:pt-0">
+              {stats.map((stat) => (
+                <div key={stat.label} className="text-left md:text-right">
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-white">
+                    {stat.value}
+                  </div>
+                  <div className="text-[10px] sm:text-xs font-mono text-[#737373] mt-0.5 uppercase tracking-wider">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
-            {/* CTA Buttons */}
-            <motion.div variants={item} className="flex flex-wrap gap-3 mb-8">
+          {/* CTA Buttons + Social Icons */}
+          <motion.div
+            variants={item}
+            className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]"
+          >
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
+                  smoothScrollTo("#projects");
                 }}
-                className="button-chocolate inline-flex items-center gap-2 px-6 py-3 text-white rounded-lg font-medium transition-colors shadow-sm hover:shadow-md"
-                style={{ backgroundColor: "#3b241b" }}
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff4500] hover:bg-[#ff5a1f] text-white text-sm font-medium transition-all duration-200 shadow-[0_0_24px_-6px_rgba(255,69,0,0.75)]"
               >
                 View Projects
-                <FiArrowRight className="w-4 h-4" />
+                <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="/Anish_Kundu_Resume.pdf"
                 download
-                className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/[0.14] bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#ff4500]/50 text-white text-sm font-medium transition-all duration-200"
               >
                 Download CV
-                <FiDownload className="w-4 h-4" />
+                <FiDownload className="w-4 h-4 text-[#ff4500]" />
               </a>
-            </motion.div>
+            </div>
 
-            {/* Social Icons */}
-            <motion.div variants={item} className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
               <a
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors"
+                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
                 aria-label="GitHub"
               >
-                <FiGithub size={18} />
+                <FiGithub size={17} />
               </a>
               <a
                 href={personalInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors"
+                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
                 aria-label="LinkedIn"
               >
-                <FiLinkedin size={18} />
+                <FiLinkedin size={17} />
               </a>
               <a
                 href={personalInfo.social.email}
-                className="p-2.5 rounded-lg border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors"
+                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
                 aria-label="Email"
               >
-                <FiMail size={18} />
+                <FiMail size={17} />
               </a>
-            </motion.div>
+            </div>
           </motion.div>
 
-        </div>
-
-        {/* Stats Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-16 grid grid-cols-3 gap-6 max-w-md lg:max-w-lg"
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center lg:text-left">
-              <div className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-                {stat.value}
-              </div>
-              <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                {stat.label}
+          {/* Horizontal Scrolling All-Skills Strip */}
+          <motion.div variants={item} className="mt-5">
+            <div className="marquee-wrapper relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <div className="animate-marquee flex w-max items-center gap-3 py-1">
+                {[...allSkills, ...allSkills].map((skill, idx) => (
+                  <span
+                    key={`${skill}-${idx}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#b5b5b5] hover:text-white hover:border-[#ff4500]/50 transition-colors whitespace-nowrap"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff4500]" />
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
+          </motion.div>
         </motion.div>
       </div>
     </section>

@@ -29,37 +29,35 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
 };
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 sm:py-28 border-t border-white/[0.06]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Get In Touch
+          <p className="section-eyebrow mb-3">05 // Contact</p>
+          <h2 className="section-heading text-3xl sm:text-4xl md:text-5xl">
+            Let&apos;s Work Together
           </h2>
-          <div className="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto rounded-full" />
-          <p className="text-gray-600 dark:text-gray-400 mt-4 max-w-md mx-auto">
-            Feel free to reach out for collaborations, questions, or just a friendly chat.
-          </p>
+          <div className="h-px w-full bg-white/[0.08] mt-6" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           {/* Contact Info Cards */}
           <motion.div
             variants={container}
@@ -68,22 +66,33 @@ export default function Contact() {
             viewport={{ once: true, margin: "-50px" }}
             className="space-y-4"
           >
+            <motion.p
+              variants={item}
+              className="text-[#a1a1a1] text-base sm:text-lg leading-relaxed font-light mb-6"
+            >
+              Open to full-stack web development projects, internships, and technical
+              collaborations. Reach out anytime.
+            </motion.p>
+
             {contactCards.map((card) => {
               const Icon = card.icon;
               const cardContent = (
                 <>
-                  <div className="flex-shrink-0 w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-100 dark:group-hover:bg-indigo-500/20 transition-colors">
-                    <Icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                  <div className="flex-shrink-0 w-11 h-11 bg-[#ff4500]/10 border border-[#ff4500]/25 rounded-xl flex items-center justify-center group-hover:bg-[#ff4500]/20 transition-colors">
+                    <Icon className="w-5 h-5 text-[#ff4500]" />
                   </div>
-                  <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">{card.label}</p>
-                    <p className="font-medium text-gray-900 dark:text-white text-sm">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-[#737373]">
+                      {card.label}
+                    </p>
+                    <p className="font-medium text-white text-sm truncate mt-0.5">
                       {card.value}
                     </p>
                   </div>
                 </>
               );
-              const sharedClassName = "flex items-center gap-4 p-5 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-500/30 hover:shadow-md transition-all group";
+              const sharedClassName =
+                "flex items-center gap-4 p-4 sm:p-5 card-surface rounded-2xl group";
 
               return (
                 <motion.div key={card.label} variants={item}>
@@ -97,60 +106,58 @@ export default function Contact() {
                       {cardContent}
                     </a>
                   ) : (
-                    <div className={sharedClassName}>
-                      {cardContent}
-                    </div>
+                    <div className={sharedClassName}>{cardContent}</div>
                   )}
                 </motion.div>
               );
             })}
 
             {/* Social Links */}
-            <motion.div variants={item} className="flex items-center gap-3 pt-4">
+            <motion.div variants={item} className="flex items-center gap-3 pt-2">
               <a
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all"
+                className="p-3 rounded-xl border border-white/[0.1] bg-[#0b0b0b] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all"
                 aria-label="GitHub"
               >
-                <FiGithub size={20} />
+                <FiGithub size={19} />
               </a>
               <a
                 href={personalInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all"
+                className="p-3 rounded-xl border border-white/[0.1] bg-[#0b0b0b] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all"
                 aria-label="LinkedIn"
               >
-                <FiLinkedin size={20} />
+                <FiLinkedin size={19} />
               </a>
               <a
                 href={personalInfo.social.email}
-                className="p-3 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all"
+                className="p-3 rounded-xl border border-white/[0.1] bg-[#0b0b0b] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all"
                 aria-label="Email"
               >
-                <FiMail size={20} />
+                <FiMail size={19} />
               </a>
             </motion.div>
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
           >
             <form
               action="https://formspree.io/f/placeholder"
               method="POST"
-              className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-5"
+              className="card-surface rounded-3xl p-6 sm:p-8 space-y-5"
             >
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                  className="block text-xs font-mono uppercase tracking-wider text-[#a1a1a1] mb-2"
                 >
                   Name
                 </label>
@@ -159,14 +166,14 @@ export default function Contact() {
                   id="name"
                   name="name"
                   required
-                  className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent transition-shadow text-sm"
+                  className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm"
                   placeholder="Your name"
                 />
               </div>
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                  className="block text-xs font-mono uppercase tracking-wider text-[#a1a1a1] mb-2"
                 >
                   Email
                 </label>
@@ -175,14 +182,14 @@ export default function Contact() {
                   id="email"
                   name="email"
                   required
-                  className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent transition-shadow text-sm"
+                  className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm"
                   placeholder="your@email.com"
                 />
               </div>
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+                  className="block text-xs font-mono uppercase tracking-wider text-[#a1a1a1] mb-2"
                 >
                   Message
                 </label>
@@ -191,16 +198,16 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
-                  className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent transition-shadow text-sm resize-none"
-                  placeholder="Your message..."
+                  className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm resize-none"
+                  placeholder="Tell me about your project..."
                 />
               </div>
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors shadow-sm hover:shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#ff4500] hover:bg-[#ff5a1f] text-white rounded-xl font-medium text-sm transition-all shadow-[0_0_24px_-6px_rgba(255,69,0,0.75)] cursor-pointer"
               >
                 Send Message
-                <FiSend size={16} />
+                <FiSend size={15} />
               </button>
             </form>
           </motion.div>

@@ -8,31 +8,32 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.15 },
+    transition: { staggerChildren: 0.12 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
 };
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 sm:py-24 bg-gray-50/50 dark:bg-gray-900/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="py-24 sm:py-28 border-t border-white/[0.06]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Education
+          <p className="section-eyebrow mb-3">04 // Background</p>
+          <h2 className="section-heading text-3xl sm:text-4xl md:text-5xl">
+            Education &amp; Credentials
           </h2>
-          <div className="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto rounded-full" />
+          <div className="h-px w-full bg-white/[0.08] mt-6" />
         </motion.div>
 
         <motion.div
@@ -40,44 +41,43 @@ export default function Education() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-50px" }}
-          className="max-w-3xl mx-auto space-y-6"
+          className="space-y-6"
         >
-          {/* Education Cards */}
+          {/* Education */}
           {education.map((edu) => (
             <motion.div
               key={edu.school}
               variants={item}
-              className="relative bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 hover:shadow-md transition-shadow"
+              className="card-surface rounded-3xl p-7 sm:p-8"
             >
-              {/* Timeline dot */}
-              <div className="absolute -left-3 top-8 w-6 h-6 bg-indigo-600 dark:bg-indigo-400 rounded-full border-4 border-white dark:border-gray-950 hidden lg:block" />
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center">
-                  <FiBookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="md:col-span-1 flex flex-col gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#ff4500]/10 border border-[#ff4500]/25 flex items-center justify-center">
+                    <FiBookOpen className="w-5 h-5 text-[#ff4500]" />
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#ff4500]">
+                    <FiCalendar size={13} />
+                    <span>{edu.period}</span>
+                  </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+
+                <div className="md:col-span-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                     {edu.degree}
                   </h3>
-                  <p className="text-indigo-600 dark:text-indigo-400 font-medium text-sm mb-1">
+                  <p className="text-[#ff4500] font-medium text-sm mt-1">
                     {edu.field}
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                    <span className="flex items-center gap-1">
-                      <FiMapPin size={14} />
-                      {edu.school}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <FiCalendar size={14} />
-                      {edu.period}
-                    </span>
+                  <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#888888] mt-2 mb-5">
+                    <FiMapPin size={14} className="text-[#737373]" />
+                    <span>{edu.school}</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+
+                  <div className="flex flex-wrap gap-2">
                     {edu.coursework.map((course) => (
                       <span
                         key={course}
-                        className="px-2.5 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md"
+                        className="px-3 py-1.5 text-xs font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.08] rounded-lg"
                       >
                         {course}
                       </span>
@@ -88,43 +88,42 @@ export default function Education() {
             </motion.div>
           ))}
 
-          {/* Certification */}
+          {/* Certification / Simulation */}
           {experience.map((exp) => (
             <motion.div
               key={exp.title}
               variants={item}
-              className="relative bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 hover:shadow-md transition-shadow"
+              className="card-surface rounded-3xl p-7 sm:p-8"
             >
-              <div className="absolute -left-3 top-8 w-6 h-6 bg-indigo-400 dark:bg-indigo-500 rounded-full border-4 border-white dark:border-gray-950 hidden lg:block" />
-
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center">
-                  <FiAward className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-medium px-2 py-0.5 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-full">
-                      Certification
-                    </span>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="md:col-span-1 flex flex-col gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#ff4500]/10 border border-[#ff4500]/25 flex items-center justify-center">
+                    <FiAward className="w-5 h-5 text-[#ff4500]" />
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#ff4500]">
+                    <FiCalendar size={13} />
+                    <span>{exp.period}</span>
+                  </div>
+                </div>
+
+                <div className="md:col-span-3">
+                  <span className="inline-block text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#ff4500]/15 text-[#ff6a2b] border border-[#ff4500]/30 mb-3">
+                    Certification
+                  </span>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                     {exp.title}
                   </h3>
-                  <p className="text-indigo-600 dark:text-indigo-400 font-medium text-sm mb-1">
+                  <p className="text-[#a1a1a1] font-medium text-sm mt-1 mb-3">
                     {exp.company}
                   </p>
-                  <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 mb-3">
-                    <FiCalendar size={14} />
-                    {exp.period}
-                  </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  <p className="text-sm text-[#888888] leading-relaxed mb-5 font-light max-w-2xl">
                     {exp.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {exp.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2.5 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md"
+                        className="px-3 py-1.5 text-xs font-mono text-[#d4d4d4] bg-white/[0.04] border border-white/[0.08] rounded-lg"
                       >
                         {skill}
                       </span>

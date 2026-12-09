@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
-import { Caveat, Exo_2, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const exo2 = Exo_2({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-exo-2",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-syne",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -56,10 +53,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${exo2.variable} ${caveat.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`dark ${spaceGrotesk.variable} ${syne.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
     >
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body
+        className={`${spaceGrotesk.className} bg-[#050505] text-white antialiased selection:bg-[#ff4500] selection:text-white overflow-x-hidden`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

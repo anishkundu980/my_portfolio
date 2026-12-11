@@ -1,7 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiSend } from "react-icons/fi";
+import {
+  FiMail,
+  FiPhone,
+  FiMapPin,
+  FiGithub,
+  FiLinkedin,
+  FiSend,
+  FiCheckCircle,
+} from "react-icons/fi";
 import { personalInfo } from "@/lib/data";
 
 const contactCards = [
@@ -39,8 +48,35 @@ const item = {
 };
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
+    );
+
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
+  };
+
   return (
-    <section id="contact" className="w-full py-20 sm:py-24 border-t border-white/[0.06]">
+    <section
+      id="contact"
+      className="w-full py-20 sm:py-24 border-t border-white/[0.06]"
+    >
       <div className="w-full px-5 sm:px-8 lg:px-12">
         {/* Heading */}
         <motion.div
@@ -50,7 +86,7 @@ export default function Contact() {
           transition={{ duration: 0.45 }}
           className="mb-14"
         >
-          <p className="section-eyebrow mb-3">05 // Contact</p>
+          <p className="section-eyebrow mb-3">05 {"//"} Contact</p>
           <h2 className="section-heading text-3xl sm:text-4xl md:text-5xl">
             Let&apos;s Work Together
           </h2>
@@ -70,8 +106,8 @@ export default function Contact() {
               variants={item}
               className="text-[#a1a1a1] text-base sm:text-lg leading-relaxed font-light mb-6"
             >
-              Open to full-stack web development projects, internships, and technical
-              collaborations. 
+              Open to full-stack web development projects, internships, and
+              technical collaborations.
             </motion.p>
 
             {contactCards.map((card) => {
@@ -100,7 +136,11 @@ export default function Contact() {
                     <a
                       href={card.href}
                       target={card.href.startsWith("http") ? "_blank" : undefined}
-                      rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      rel={
+                        card.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       className={sharedClassName}
                     >
                       {cardContent}
@@ -150,8 +190,7 @@ export default function Contact() {
             transition={{ duration: 0.45, delay: 0.15 }}
           >
             <form
-              action="https://formspree.io/f/placeholder"
-              method="POST"
+              onSubmit={handleSubmit}
               className="card-surface rounded-3xl p-6 sm:p-8 space-y-5"
             >
               <div>
@@ -166,6 +205,11 @@ export default function Contact() {
                   id="name"
                   name="name"
                   required
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (submitted) setSubmitted(false);
+                  }}
                   className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm"
                   placeholder="Your name"
                 />
@@ -182,6 +226,11 @@ export default function Contact() {
                   id="email"
                   name="email"
                   required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (submitted) setSubmitted(false);
+                  }}
                   className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm"
                   placeholder="your@email.com"
                 />
@@ -198,6 +247,11 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
+                  value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (submitted) setSubmitted(false);
+                  }}
                   className="w-full px-4 py-3 bg-[#050505] border border-white/[0.1] rounded-xl text-white placeholder-[#525252] focus:outline-none focus:border-[#ff4500] focus:ring-1 focus:ring-[#ff4500] transition-colors text-sm resize-none"
                   placeholder="Tell me about your project..."
                 />
@@ -209,6 +263,19 @@ export default function Contact() {
                 Send Message
                 <FiSend size={15} />
               </button>
+
+              {submitted && (
+                <p
+                  role="status"
+                  className="flex items-start gap-2 text-xs font-mono text-[#ff6a2b] bg-[#ff4500]/10 border border-[#ff4500]/25 rounded-xl px-4 py-3"
+                >
+                  <FiCheckCircle size={15} className="shrink-0 mt-0.5" />
+                  <span>
+                    Email draft opened for {personalInfo.email}. You can also
+                    email me directly anytime.
+                  </span>
+                </p>
+              )}
             </form>
           </motion.div>
         </div>

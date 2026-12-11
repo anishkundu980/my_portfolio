@@ -158,7 +158,7 @@ body {
   animation-play-state: paused;
 }
 
-/* ===== 3D Striped Background & Ambient Animations ===== */
+/* ===== Ambient Animations ===== */
 @keyframes ember-drift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -170,43 +170,12 @@ body {
   }
 }
 
-@keyframes stripe-plane-float {
-  0%, 100% {
-    transform: perspective(1100px) rotateX(20deg) rotateY(-26deg) rotateZ(-14deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: perspective(1100px) rotateX(24deg) rotateY(-22deg) rotateZ(-12deg) translate3d(-12px, -14px, 20px);
-  }
-}
-
-@keyframes stripe-floor-drift {
-  0% {
-    background-position: 0 0, 0 0;
-  }
-  100% {
-    background-position: 56px 0, 0 56px;
-  }
-}
-
 .animate-ember-drift {
   animation: ember-drift 16s ease-in-out infinite;
 }
 
-.animate-stripe-plane {
-  animation: stripe-plane-float 18s ease-in-out infinite;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.animate-stripe-floor {
-  animation: stripe-floor-drift 14s linear infinite;
-  will-change: background-position;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-ember-drift,
-  .animate-stripe-plane,
-  .animate-stripe-floor,
   .animate-marquee {
     animation: none;
   }

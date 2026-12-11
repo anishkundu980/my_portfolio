@@ -46,7 +46,6 @@ export interface Project {
   tech: string[];
   github: string;
   live: string;
-  image: string;
   highlights: string[];
 }
 
@@ -134,7 +133,6 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/anishkundu980/Promptly-Mini-Chatbot",
     live: "#",
-    image: "/images/project-promptly.png",
     highlights: [
       "Server-side Gemini inference handled securely via Next.js Server Actions",
       "Low-latency conversational responses with graceful loading and error states",
@@ -150,7 +148,6 @@ export const projects: Project[] = [
     tech: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "Local Storage", "Vite"],
     github: "https://github.com/anishkundu980",
     live: "#",
-    image: "/images/project-ems.png",
     highlights: [
       "Full CRUD operations with event handling and state management",
       "Browser Local Storage API for data persistence without backend",

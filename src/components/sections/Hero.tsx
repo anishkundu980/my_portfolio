@@ -127,7 +127,7 @@ export default function Hero() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4 border-b border-white/[0.1]">
           {/* Left Bottom: Soundar-style Packed Grotesk Name + Typing Effect directly below */}
           <div>
-            <h1 className="font-sans text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.06em] leading-[0.86] text-white whitespace-nowrap select-none">
+            <h1 className="font-sans text-[2rem] min-[360px]:text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.06em] leading-[0.86] text-white whitespace-nowrap select-none">
               Anish Kundu<span className="text-[#ff4500]">.</span>
             </h1>
             <div className="mt-3 text-sm sm:text-base lg:text-lg font-medium h-6 flex items-center gap-2">

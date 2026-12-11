@@ -55,40 +55,63 @@ export default function Navbar() {
   const { scrollY } = useScroll();
   const sideMenuY = useTransform(scrollY, [0, 600], [0, -600]);
 
-  // Scroll spy using IntersectionObserver
+  // Scroll spy & scroll thresholds using deterministic viewport geometry
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
-    const observers: IntersectionObserver[] = [];
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
-          }
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
-
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       setHideSideMenu(y > 10);
       setIsScrolledPastHero(y > 48);
+
+      if (y < 40) {
+        setActiveSection(sectionIds[0] ?? "home");
+        return;
+      }
+
+      if (
+        window.innerHeight + y >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection(sectionIds[sectionIds.length - 1] ?? "contact");
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.38;
+      let current = sectionIds[0] ?? "home";
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY * 0.5) {
+          current = id;
+        }
+      }
+
+      setActiveSection(current);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
+
+  // Close mobile menu on Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {

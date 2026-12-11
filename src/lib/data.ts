@@ -99,7 +99,6 @@ export const skills: SkillCategory = {
     { name: "Tailwind CSS", level: 90 },
     { name: "Responsive Design", level: 90 },
     { name: "DOM Manipulation", level: 85 },
-    { name: "Framer Motion", level: 70 },
   ],
   backend: [
     { name: "Node.js", level: 80 },
@@ -117,32 +116,30 @@ export const skills: SkillCategory = {
   ],
 };
 
-export const experience: Experience[] = [
-  {
-    title: "Data Analytics Job Simulation",
-    company: "Deloitte Australia (Forage)",
-    period: "2024",
-    description:
-      "Completed a comprehensive data analytics job simulation, gaining practical experience in data analysis, visualization, and business insights.",
-    skills: ["Data Analysis", "Excel", "Business Insights", "Data Visualization"],
-  },
-];
+export const experience: Experience[] = [];
 
 export const projects: Project[] = [
   {
-    title: "Spotify Clone",
-    subtitle: "Full-Stack Music Player",
+    title: "Promptly Mini Chatbot",
+    subtitle: "AI Chat Web App",
     description:
-      "Built a fully functional music streaming web app from scratch using vanilla HTML5, CSS3 and JavaScript. Features a dynamic audio engine with real-time playback controls, responsive UI replicating Spotify's interface, and CI/CD pipeline with GitHub Actions deploying to Vercel.",
-    tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "GitHub Actions", "Vercel"],
-    github: "https://github.com/anishkundu980",
+      "Built a lightweight AI chatbot application with Next.js, TypeScript, and the Google GenAI SDK. Uses Next.js Server Actions for secure server-side Gemini inference, renders structured Markdown replies, and delivers low-latency responses through a clean prompt interface.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Google GenAI SDK",
+      "Tailwind CSS",
+      "React Markdown",
+    ],
+    github: "https://github.com/anishkundu980/Promptly-Mini-Chatbot",
     live: "#",
-    image: "/images/project-spotify.png",
+    image: "/images/project-promptly.png",
     highlights: [
-      "Dynamic audio engine with play/pause, seek, next/previous, volume controls",
-      "Responsive UI with CSS Flexbox/Grid, collapsible sidebar, persistent player bar",
-      "Scalable folder-based track loading system",
-      "CI/CD pipeline with GitHub Actions auto-deploying to Vercel",
+      "Server-side Gemini inference handled securely via Next.js Server Actions",
+      "Low-latency conversational responses with graceful loading and error states",
+      "Rich formatted output rendered using react-markdown",
+      "Clean, responsive fixed prompt bar built with Tailwind CSS",
     ],
   },
   {
@@ -169,7 +166,7 @@ export const education: Education[] = [
     field: "Electronics & Communication Engineering",
     school: "Hooghly Engineering and Technology College (HETC)",
     location: "Kolkata, West Bengal, India",
-    period: "Aug 2023 – May 2027",
+    period: "Aug 2023 – July 2027",
     coursework: [
       "Data Structures & Algorithms",
       "Object-Oriented Programming (C++)",
@@ -185,7 +182,7 @@ export const navLinks: NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Project", href: "#projects" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

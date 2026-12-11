@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { FiCode, FiLayout, FiServer, FiTerminal } from "react-icons/fi";
 import { skills } from "@/lib/data";
+import { getSkillIcon } from "@/lib/skillIcons";
 
 type SkillCategoryKey = keyof typeof skills;
 
@@ -58,8 +59,8 @@ const rowItem = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 sm:py-28 border-t border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section id="skills" className="w-full py-20 sm:py-24 border-t border-white/[0.06]">
+      <div className="w-full px-5 sm:px-8 lg:px-12">
         {/* Editorial Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -89,7 +90,7 @@ export default function Skills() {
               <motion.article
                 key={group.key}
                 variants={rowItem}
-                className="group py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[72px_minmax(0,0.85fr)_minmax(0,1.15fr)] gap-5 md:gap-8 items-start transition-colors"
+                className="group py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[88px_minmax(0,0.8fr)_minmax(0,1.4fr)] gap-5 md:gap-8 items-start transition-colors"
               >
                 {/* Index + Icon */}
                 <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
@@ -113,15 +114,22 @@ export default function Skills() {
 
                 {/* Clean Skill Chips */}
                 <div className="flex flex-wrap gap-2 md:pt-1">
-                  {skills[group.key].map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-mono text-[#e5e5e5] bg-[#0b0b0b] border border-white/[0.08] hover:border-[#ff4500]/50 hover:bg-[#ff4500]/[0.07] hover:text-white transition-all duration-200"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff4500]/80" />
-                      {skill.name}
-                    </span>
-                  ))}
+                  {skills[group.key].map((skill) => {
+                    const TechIcon = getSkillIcon(skill.name);
+                    return (
+                      <span
+                        key={skill.name}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-mono text-[#e5e5e5] bg-[#0b0b0b] border border-white/[0.08] hover:border-[#ff4500]/50 hover:bg-[#ff4500]/[0.07] hover:text-white transition-all duration-200"
+                      >
+                        <TechIcon
+                          size={14}
+                          className="text-[#ff4500] shrink-0"
+                          aria-hidden="true"
+                        />
+                        {skill.name}
+                      </span>
+                    );
+                  })}
                 </div>
               </motion.article>
             );

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Syne, JetBrains_Mono } from "next/font/google";
+import { Archivo, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter-tight",
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const syne = Syne({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -53,11 +53,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${syne.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${interTight.variable} ${archivo.variable} ${jetbrainsMono.variable}`}
       data-theme="dark"
     >
       <body
-        className={`${spaceGrotesk.className} bg-[#050505] text-white antialiased selection:bg-[#ff4500] selection:text-white overflow-x-hidden`}
+        className={`${interTight.className} bg-transparent text-white antialiased selection:bg-[#ff4500] selection:text-white overflow-x-hidden`}
       >
         {children}
       </body>

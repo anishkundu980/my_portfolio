@@ -13,8 +13,9 @@ export function smoothScrollTo(target: string | number) {
 
   if (window.__lenis) {
     window.__lenis.scrollTo(target, {
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 1.35,
+      offset: target === "#home" || target === 0 ? 0 : -16,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
     });
     return;
   }

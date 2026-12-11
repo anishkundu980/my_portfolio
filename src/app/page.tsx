@@ -6,18 +6,16 @@ import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
-import ParticleField from "@/components/three/ParticleField";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 
 export default function Home() {
   return (
     <>
       <SmoothScroll />
-      <ParticleField />
 
       <Navbar />
 
-      <main className="relative">
+      <main className="relative z-10 bg-[#050505]">
         <Hero />
         <About />
         <Skills />

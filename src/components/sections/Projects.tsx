@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink } from "react-icons/fi";
-import { projects } from "@/lib/data";
+import { FiGithub, FiExternalLink, FiArrowUpRight } from "react-icons/fi";
+import { personalInfo, projects } from "@/lib/data";
 
 const container = {
   hidden: { opacity: 0 },
@@ -19,8 +19,8 @@ const item = {
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 sm:py-28 border-t border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section id="projects" className="w-full py-20 sm:py-24 border-t border-white/[0.06]">
+      <div className="w-full px-5 sm:px-8 lg:px-12">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -149,6 +149,29 @@ export default function Projects() {
               </div>
             </motion.article>
           ))}
+        </motion.div>
+
+        {/* Explore Public Repositories Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="mt-10 flex justify-center"
+        >
+          <a
+            href={`${personalInfo.social.github}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/[0.14] bg-[#0b0b0b] hover:border-[#ff4500] hover:bg-[#ff4500]/10 text-xs sm:text-sm font-mono text-white transition-all duration-200 shadow-[0_10px_30px_-14px_rgba(255,69,0,0.45)]"
+          >
+            <FiGithub size={16} className="text-[#ff4500]" />
+            <span>Explore My Public Work</span>
+            <FiArrowUpRight
+              size={15}
+              className="text-[#888888] group-hover:text-[#ff4500] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+            />
+          </a>
         </motion.div>
       </div>
     </section>

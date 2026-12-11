@@ -2,24 +2,26 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiArrowDown } from "react-icons/fi";
 import { personalInfo, skills } from "@/lib/data";
+import { getSkillIcon } from "@/lib/skillIcons";
 import { smoothScrollTo } from "@/lib/scroll";
+import ParticleField from "@/components/three/ParticleField";
 
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
 };
 
-const typingTexts = ["Full-Stack Developer", "Software Engineer", "ECE Undergrad"];
+const typingTexts = ["Software Engineer", "Full Stack Developer", "ECE Undergrad"];
 
 function TypingAnimation() {
   const [textIndex, setTextIndex] = useState(0);
@@ -65,7 +67,7 @@ function TypingAnimation() {
 }
 
 const stats = [
-  { value: "5+", label: "Projects Built" },
+  { value: "5+", label: "Projects" },
   { value: "20+", label: "Technologies" },
   { value: "4+", label: "Core Domains" },
 ];
@@ -81,131 +83,161 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex flex-col justify-center pt-24 pb-6 sm:pt-28 sm:pb-8 lg:min-h-[calc(100svh-3rem)] overflow-hidden"
+      className="relative w-full min-h-[100svh] flex flex-col justify-between pt-20 pb-4 sm:pt-24 sm:pb-5 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
-        <motion.div variants={container} initial="hidden" animate="show">
-          {/* Display Name */}
-          <motion.h1
-            variants={item}
-            className="font-display text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-[5.25rem] font-bold tracking-tight leading-[0.94] mb-4 sm:mb-5"
-          >
-            <span className="block text-white">ANISH</span>
-            <span className="block text-white/45">
-              KUNDU<span className="text-[#ff4500]">.</span>
-            </span>
-          </motion.h1>
+      {/* Homepage-only dark vertical striped background */}
+      <ParticleField />
 
-          {/* Role Typing Line */}
-          <motion.div
-            variants={item}
-            className="text-base sm:text-xl font-medium mb-4 sm:mb-5 h-7 flex items-center gap-2"
-          >
-            <span className="text-[#737373] font-mono text-sm">{"//"}</span>
-            <TypingAnimation />
-          </motion.div>
+      {/* Top Breathing Space */}
+      <div className="relative z-10 hidden lg:block h-4" aria-hidden="true" />
 
-          {/* Split Row: Tagline + Stats */}
-          <motion.div
-            variants={item}
-            className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-end mb-6 sm:mb-7"
-          >
-            <p className="text-[#a1a1a1] text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-light">
-              {personalInfo.heroTagline}{" "}
-              <span className="text-white font-normal">
-                BTech ECE student at HETC
-              </span>{" "}
-              crafting resilient full-stack web experiences.
-            </p>
+      {/* Left-Middle Short Intro */}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 my-auto py-4 max-w-lg md:max-w-[54vw] lg:max-w-xl"
+      >
+        <motion.p
+          variants={item}
+          className="text-2xl sm:text-3xl lg:text-[1.75rem] leading-[1.28] sm:leading-[1.3] tracking-[-0.02em] text-[#e5e5e5] font-normal mb-3.5 sm:mb-4"
+        >
+          <span className="inline-block bg-[#ff4500] text-white font-medium px-2 py-0.5 mr-2 rounded-sm">
+            Full-Stack Developer
+          </span>
+          building fast, accessible, and scalable digital products.
+        </motion.p>
 
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 md:justify-items-end border-t border-white/[0.08] pt-4 md:border-t-0 md:pt-0">
+        <motion.p
+          variants={item}
+          className="text-base sm:text-lg lg:text-base text-[#9a9a9a] leading-relaxed font-light max-w-md lg:max-w-md"
+        >
+          ECE Undergrad at HETC, Hooghly — crafting modern web interfaces,
+          RESTful APIs, and automated CI/CD workflows.
+        </motion.p>
+      </motion.div>
+
+      {/* Bottom Anchored Full-Width Split Row */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.2 }}
+        className="relative z-10 w-full pt-4"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4 border-b border-white/[0.1]">
+          {/* Left Bottom: Soundar-style Packed Grotesk Name + Typing Effect directly below */}
+          <div>
+            <h1 className="font-sans text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-bold uppercase tracking-[-0.06em] leading-[0.86] text-white whitespace-nowrap select-none">
+              Anish Kundu<span className="text-[#ff4500]">.</span>
+            </h1>
+            <div className="mt-3 text-sm sm:text-base lg:text-lg font-medium h-6 flex items-center gap-2">
+              <span className="text-[#737373] font-mono text-xs sm:text-sm">{"//"}</span>
+              <TypingAnimation />
+            </div>
+          </div>
+
+          {/* Right Bottom: Stats ABOVE + Icon-Only Social Links & Download CV BELOW */}
+          <div className="flex flex-col items-start lg:items-end gap-3.5">
+            {/* Stats Row (above icons) */}
+            <div className="flex flex-wrap items-center gap-7 sm:gap-9">
               {stats.map((stat) => (
-                <div key={stat.label} className="text-left md:text-right">
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white">
+                <div key={stat.label} className="text-left lg:text-right">
+                  <div className="font-sans text-xl sm:text-2xl font-bold tracking-[-0.03em] text-white leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-[10px] sm:text-xs font-mono text-[#737373] mt-0.5 uppercase tracking-wider">
+                  <div className="text-[10px] sm:text-[11px] font-mono text-[#888888] mt-1 uppercase tracking-wider">
                     {stat.label}
                   </div>
                 </div>
               ))}
             </div>
-          </motion.div>
 
-          {/* CTA Buttons + Social Icons */}
-          <motion.div
-            variants={item}
-            className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]"
-          >
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  smoothScrollTo("#projects");
-                }}
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff4500] hover:bg-[#ff5a1f] text-white text-sm font-medium transition-all duration-200 shadow-[0_0_24px_-6px_rgba(255,69,0,0.75)]"
+            {/* Icon-Only Social Media + CV Badge + Scroll Down on Right */}
+            <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3 sm:gap-4 pt-2.5 border-t border-white/[0.08] w-full lg:w-auto">
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={personalInfo.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-full border border-white/[0.12] bg-white/[0.03] text-[#c4c4c4] hover:text-white hover:border-[#ff4500]/70 hover:bg-[#ff4500]/15 transition-all duration-200"
+                  aria-label="GitHub"
+                  title="GitHub"
+                >
+                  <FiGithub size={17} />
+                </a>
+                <a
+                  href={personalInfo.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-full border border-white/[0.12] bg-white/[0.03] text-[#c4c4c4] hover:text-white hover:border-[#ff4500]/70 hover:bg-[#ff4500]/15 transition-all duration-200"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                >
+                  <FiLinkedin size={17} />
+                </a>
+                <a
+                  href={personalInfo.social.email}
+                  className="p-2.5 rounded-full border border-white/[0.12] bg-white/[0.03] text-[#c4c4c4] hover:text-white hover:border-[#ff4500]/70 hover:bg-[#ff4500]/15 transition-all duration-200"
+                  aria-label="Email"
+                  title="Email"
+                >
+                  <FiMail size={17} />
+                </a>
+                <a
+                  href="/Anish_Kundu_Resume.pdf"
+                  download
+                  className="w-[39px] h-[39px] inline-flex items-center justify-center rounded-full border border-[#ff4500]/40 bg-[#ff4500]/10 text-[#ff6a2b] hover:text-white hover:bg-[#ff4500] hover:border-[#ff4500] transition-all duration-200"
+                  aria-label="Download CV"
+                  title="Download CV"
+                >
+                  <span className="font-mono text-[11px] font-bold leading-none tracking-tight">
+                    CV
+                  </span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => smoothScrollTo("#about")}
+                className="group inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#888888] hover:text-white transition-colors cursor-pointer"
+                aria-label="Scroll down to About section"
               >
-                View Projects
-                <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </a>
-              <a
-                href="/Anish_Kundu_Resume.pdf"
-                download
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/[0.14] bg-white/[0.03] hover:bg-white/[0.08] hover:border-[#ff4500]/50 text-white text-sm font-medium transition-all duration-200"
-              >
-                Download CV
-                <FiDownload className="w-4 h-4 text-[#ff4500]" />
-              </a>
+                <span>Scroll Down</span>
+                <span className="w-7 h-7 rounded-full border border-white/[0.14] bg-white/[0.03] group-hover:border-[#ff4500] group-hover:bg-[#ff4500]/15 flex items-center justify-center transition-colors">
+                  <FiArrowDown
+                    size={13}
+                    className="text-[#ff4500] animate-bounce"
+                  />
+                </span>
+              </button>
             </div>
+          </div>
+        </div>
 
-            <div className="flex items-center gap-2">
-              <a
-                href={personalInfo.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
-                aria-label="GitHub"
-              >
-                <FiGithub size={17} />
-              </a>
-              <a
-                href={personalInfo.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
-                aria-label="LinkedIn"
-              >
-                <FiLinkedin size={17} />
-              </a>
-              <a
-                href={personalInfo.social.email}
-                className="p-2.5 rounded-full border border-white/[0.1] bg-white/[0.02] text-[#a1a1a1] hover:text-white hover:border-[#ff4500]/60 hover:bg-[#ff4500]/10 transition-all duration-200"
-                aria-label="Email"
-              >
-                <FiMail size={17} />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Horizontal Scrolling All-Skills Strip */}
-          <motion.div variants={item} className="mt-5">
-            <div className="marquee-wrapper relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-              <div className="animate-marquee flex w-max items-center gap-3 py-1">
-                {[...allSkills, ...allSkills].map((skill, idx) => (
+        {/* Bottom Edge: Horizontal Scrolling All-Skills Strip with Tech Logos */}
+        <div className="mt-3.5">
+          <div className="marquee-wrapper relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="animate-marquee flex w-max items-center gap-2.5 py-0.5">
+              {[...allSkills, ...allSkills].map((skill, idx) => {
+                const TechIcon = getSkillIcon(skill);
+                return (
                   <span
                     key={`${skill}-${idx}`}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#b5b5b5] hover:text-white hover:border-[#ff4500]/50 transition-colors whitespace-nowrap"
+                    className="group/skill inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.08] bg-white/[0.02] text-[11px] font-mono uppercase tracking-wider text-[#b5b5b5] hover:text-white hover:border-[#ff4500]/50 transition-colors whitespace-nowrap"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff4500]" />
+                    <TechIcon
+                      size={13}
+                      className="text-[#ff4500] group-hover/skill:text-[#ff6a2b] shrink-0 transition-colors"
+                      aria-hidden="true"
+                    />
                     {skill}
                   </span>
-                ))}
-              </div>
+                );
+              })}
             </div>
-          </motion.div>
-        </motion.div>
-      </div>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

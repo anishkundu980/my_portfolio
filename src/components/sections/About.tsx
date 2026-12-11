@@ -9,6 +9,7 @@ const interests = [
   "System Design",
   "Cloud Infrastructure",
   "Machine Learning",
+  "AI",
 ];
 
 const languages = ["English", "Bengali (Native)", "Hindi"];
@@ -36,8 +37,8 @@ const item = {
 
 export default function About() {
   return (
-    <section id="about" className="py-24 sm:py-28 border-t border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section id="about" className="w-full py-20 sm:py-24 border-t border-white/[0.06]">
+      <div className="w-full px-5 sm:px-8 lg:px-12">
         {/* Editorial Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -63,13 +64,13 @@ export default function About() {
           {/* Editorial Intro Statement (Supratim-inspired) */}
           <motion.p
             variants={item}
-            className="text-xl sm:text-2xl md:text-3xl font-light text-[#888888] leading-[1.45] tracking-tight max-w-4xl"
+            className="text-xl sm:text-2xl md:text-3xl font-light text-[#888888] leading-[1.45] tracking-tight max-w-5xl"
           >
             I&apos;m a final-year{" "}
             <span className="text-white font-medium">
               Electronics &amp; Communication Engineering
             </span>{" "}
-            student at HETC, Kolkata, passionate about building{" "}
+            student at HETC, Hooghly, passionate about building{" "}
             <span className="text-white font-medium">modern web applications</span>. With a
             strong foundation in both hardware and software, I bring a structured perspective
             to{" "}

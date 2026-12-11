@@ -40,8 +40,8 @@ const item = {
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 sm:py-28 border-t border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section id="contact" className="w-full py-20 sm:py-24 border-t border-white/[0.06]">
+      <div className="w-full px-5 sm:px-8 lg:px-12">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -71,7 +71,7 @@ export default function Contact() {
               className="text-[#a1a1a1] text-base sm:text-lg leading-relaxed font-light mb-6"
             >
               Open to full-stack web development projects, internships, and technical
-              collaborations. Reach out anytime.
+              collaborations. 
             </motion.p>
 
             {contactCards.map((card) => {

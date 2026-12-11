@@ -3,7 +3,6 @@
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from "react-icons/fi";
 import { personalInfo } from "@/lib/data";
 import { smoothScrollTo } from "@/lib/scroll";
-import AKLogo from "@/components/ui/AKLogo";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -11,14 +10,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#050505]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-10">
+    <footer className="relative z-10 w-full border-t border-white/[0.08] bg-[#050505]/90 backdrop-blur-md">
+      <div className="w-full px-5 sm:px-8 lg:px-12 py-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Logo & Copyright */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-            <a href="#home" aria-label="AK — Back to top">
-              <AKLogo size="sm" />
+          {/* Name Mark & Copyright */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
+              className="font-display text-base font-bold tracking-tight text-white hover:text-[#ff4500] transition-colors"
+            >
+              ANISH KUNDU<span className="text-[#ff4500]">.</span>
             </a>
+            <span className="hidden sm:inline text-white/15" aria-hidden="true">
+              /
+            </span>
             <p className="text-xs font-mono text-[#737373] tracking-wide">
               © 2026 {personalInfo.name}. All rights reserved.
             </p>
